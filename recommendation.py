@@ -92,4 +92,4 @@ def results(movies):
     movie_titles = find_movie['original_title'].iloc[movie_indices].tolist()
     movie_titles = check_movies(movie_titles)
     movie_titles += tmdb_recommendations
-    return random.sample(movie_titles, 5)
+    return random.sample(movie_titles, 5) if len(movie_titles) >= 5 else movie_titles
